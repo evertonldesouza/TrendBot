@@ -3113,9 +3113,9 @@
         "previsao": 0.15,
         "confianca_min": 0.14,
         "confianca_max": 0.16,
-        "preco_real": null,
-        "erro": null,
-        "acerto": null,
+        "preco_real": 0.15,
+        "erro": -0.0,
+        "acerto": "✅",
         "fonte": "coingecko",
         "calibracao": 1.05
     },
@@ -3125,9 +3125,9 @@
         "previsao": 60132.68,
         "confianca_min": 58414.13,
         "confianca_max": 61618.87,
-        "preco_real": null,
-        "erro": null,
-        "acerto": null,
+        "preco_real": 59772.04,
+        "erro": -360.64,
+        "acerto": "✅",
         "fonte": "coingecko",
         "calibracao": 1.05
     },
@@ -3137,9 +3137,9 @@
         "previsao": 1696.67,
         "confianca_min": 1643.29,
         "confianca_max": 1759.26,
-        "preco_real": null,
-        "erro": null,
-        "acerto": null,
+        "preco_real": 1672.48,
+        "erro": -24.19,
+        "acerto": "✅",
         "fonte": "coingecko",
         "calibracao": 1.05
     },
@@ -3149,10 +3149,58 @@
         "previsao": 73.52,
         "confianca_min": 71.2,
         "confianca_max": 76.47,
+        "preco_real": 72.16,
+        "erro": -1.36,
+        "acerto": "✅",
+        "fonte": "coingecko",
+        "calibracao": 1.05
+    },
+    {
+        "data": "02/12/2026",
+        "moeda": "ADA",
+        "previsao": 0.15,
+        "confianca_min": 0.14,
+        "confianca_max": 0.15,
         "preco_real": null,
         "erro": null,
         "acerto": null,
         "fonte": "coingecko",
-        "calibracao": 1.05
+        "calibracao": 1.042
+    },
+    {
+        "data": "02/12/2026",
+        "moeda": "BTC",
+        "previsao": 59661.45,
+        "confianca_min": 57643.01,
+        "confianca_max": 60866.91,
+        "preco_real": null,
+        "erro": null,
+        "acerto": null,
+        "fonte": "coingecko",
+        "calibracao": 1.042
+    },
+    {
+        "data": "02/12/2026",
+        "moeda": "ETH",
+        "previsao": 1666.68,
+        "confianca_min": 1598.87,
+        "confianca_max": 1719.34,
+        "preco_real": null,
+        "erro": null,
+        "acerto": null,
+        "fonte": "coingecko",
+        "calibracao": 1.042
+    },
+    {
+        "data": "02/12/2026",
+        "moeda": "SOL",
+        "previsao": 71.69,
+        "confianca_min": 68.24,
+        "confianca_max": 74.38,
+        "preco_real": null,
+        "erro": null,
+        "acerto": null,
+        "fonte": "coingecko",
+        "calibracao": 1.042
     }
 ]
