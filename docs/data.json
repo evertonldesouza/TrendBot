@@ -1,5 +1,5 @@
 {
-    "ultima_atualizacao": "18/12/2026 18:00",
+    "ultima_atualizacao": "19/12/2026 17:29",
     "fonte": {
         "detalhes": [],
         "id": "coingecko",
@@ -9,21 +9,21 @@
     },
     "modelo": {
         "n_assets": 4,
-        "avg_skill": 0.07253769976803766,
-        "avg_hit_rate": 0.5217948717948717,
-        "avg_coverage": 0.6000000000000001,
+        "avg_skill": -0.011189857223272759,
+        "avg_hit_rate": 0.4144230769230769,
+        "avg_coverage": 0.4,
         "observations": 28,
-        "verdict": "Modelo com habilidade marginal, mas positiva, fora da amostra.",
+        "verdict": "Modelo neutro: não supera o benchmark ingênuo de forma consistente.",
         "notes": [
-            "Ainda assim, a vantagem é pequena: use o modelo para calibrar tamanho, não para apostar.",
+            "Nesse cenário o TrendBot reduz automaticamente o peso do modelo e prioriza risco e alocação.",
             "A validação rodou com apenas 28 pontos fora da amostra: a estimativa de habilidade é ruidosa, e o peso do modelo já vem descontado por isso.",
-            "Intervalos de 90% cobriram 60% dos resultados reais — subestimação de cauda. Trate o risco como maior que o reportado."
+            "Intervalos de 90% cobriram 40% dos resultados reais — subestimação de cauda. Trate o risco como maior que o reportado."
         ]
     },
     "calibracao": {
         "alvo_cobertura": 0.9,
         "fator": 1.05,
-        "amostra": 336,
+        "amostra": 340,
         "minimo_amostra": 40,
         "ajustado": true
     },
@@ -32,63 +32,62 @@
             "moeda": "ADA",
             "preco": "0.13",
             "previsao": "0.13",
-            "confianca_min": "0.12",
+            "confianca_min": "0.13",
             "confianca_max": "0.14",
-            "variacao": "-0.26",
-            "status": "NEUTRO",
-            "emoji": "⚖️",
+            "variacao": "+0.27",
+            "status": "ALTA LEVE",
+            "emoji": "⬆️",
             "grafico": "ADA",
-            "conviccao": -0.097,
+            "conviccao": -0.103,
             "regime": "risco-desligado",
             "peso_modelo": 0.0
         },
         {
             "moeda": "BTC",
-            "preco": "45,641.64",
-            "previsao": "45,536.42",
-            "confianca_min": "43,050.94",
-            "confianca_max": "46,887.44",
-            "variacao": "-0.23",
+            "preco": "46,737.01",
+            "previsao": "46,503.84",
+            "confianca_min": "44,975.14",
+            "confianca_max": "49,538.23",
+            "variacao": "-0.50",
             "status": "NEUTRO",
             "emoji": "⚖️",
             "grafico": "BTC",
-            "conviccao": -0.078,
+            "conviccao": -0.077,
             "regime": "risco-desligado",
-            "peso_modelo": 0.03
+            "peso_modelo": 0.01
         },
         {
             "moeda": "ETH",
-            "preco": "1,495.37",
-            "previsao": "1,488.28",
-            "confianca_min": "1,372.60",
-            "confianca_max": "1,540.14",
-            "variacao": "-0.47",
+            "preco": "1,539.19",
+            "previsao": "1,538.52",
+            "confianca_min": "1,486.24",
+            "confianca_max": "1,646.09",
+            "variacao": "-0.04",
             "status": "NEUTRO",
             "emoji": "⚖️",
             "grafico": "ETH",
-            "conviccao": -0.075,
+            "conviccao": -0.076,
             "regime": "risco-desligado",
-            "peso_modelo": 0.02
+            "peso_modelo": 0.0
         },
         {
             "moeda": "SOL",
-            "preco": "57.37",
-            "previsao": "57.29",
-            "confianca_min": "53.52",
-            "confianca_max": "60.72",
-            "variacao": "-0.16",
-            "status": "NEUTRO",
-            "emoji": "⚖️",
+            "preco": "59.45",
+            "previsao": "59.58",
+            "confianca_min": "57.30",
+            "confianca_max": "62.85",
+            "variacao": "+0.22",
+            "status": "ALTA LEVE",
+            "emoji": "⬆️",
             "grafico": "SOL",
-            "conviccao": -0.081,
+            "conviccao": -0.082,
             "regime": "risco-desligado",
-            "peso_modelo": 0.02
+            "peso_modelo": 0.01
         }
     ],
     "graficos": {
         "ADA": {
             "datas": [
-                "2025-12-19",
                 "2025-12-20",
                 "2025-12-21",
                 "2025-12-22",
@@ -452,10 +451,10 @@
                 "2026-12-15",
                 "2026-12-16",
                 "2026-12-17",
-                "2026-12-18"
+                "2026-12-18",
+                "2026-12-19"
             ],
             "fechamento": [
-                0.35,
                 0.38,
                 0.37,
                 0.37,
@@ -819,24 +818,24 @@
                 0.12,
                 0.12,
                 0.12,
+                0.13,
                 0.13
             ],
             "projecao": {
                 "horizonte": 30,
-                "mediana": -0.07907,
+                "mediana": -0.0826,
                 "quantis": {
-                    "p5": -0.3622,
-                    "p10": -0.30787,
-                    "p25": -0.20703,
-                    "p75": 0.0684,
-                    "p90": 0.22064,
-                    "p95": 0.32127
+                    "p5": -0.36397,
+                    "p10": -0.30995,
+                    "p25": -0.20973,
+                    "p75": 0.06386,
+                    "p90": 0.21499,
+                    "p95": 0.31487
                 }
             }
         },
         "BTC": {
             "datas": [
-                "2025-12-19",
                 "2025-12-20",
                 "2025-12-21",
                 "2025-12-22",
@@ -1200,10 +1199,10 @@
                 "2026-12-15",
                 "2026-12-16",
                 "2026-12-17",
-                "2026-12-18"
+                "2026-12-18",
+                "2026-12-19"
             ],
             "fechamento": [
-                85450.18,
                 88091.7,
                 88348.28,
                 88672.33,
@@ -1567,24 +1566,24 @@
                 45710.3,
                 44252.25,
                 43997.73,
-                45641.64
+                44773.93,
+                46737.01
             ],
             "projecao": {
                 "horizonte": 30,
-                "mediana": -0.05037,
+                "mediana": -0.0509,
                 "quantis": {
-                    "p5": -0.2929,
-                    "p10": -0.24504,
-                    "p25": -0.15797,
-                    "p75": 0.07024,
-                    "p90": 0.19152,
-                    "p95": 0.2701
+                    "p5": -0.29455,
+                    "p10": -0.2465,
+                    "p25": -0.15905,
+                    "p75": 0.07041,
+                    "p90": 0.19246,
+                    "p95": 0.2716
                 }
             }
         },
         "ETH": {
             "datas": [
-                "2025-12-19",
                 "2025-12-20",
                 "2025-12-21",
                 "2025-12-22",
@@ -1948,10 +1947,10 @@
                 "2026-12-15",
                 "2026-12-16",
                 "2026-12-17",
-                "2026-12-18"
+                "2026-12-18",
+                "2026-12-19"
             ],
             "fechamento": [
-                2826.67,
                 2977.66,
                 2977.33,
                 3004.22,
@@ -2315,24 +2314,24 @@
                 1383.62,
                 1379.33,
                 1359.26,
-                1495.37
+                1435.5,
+                1539.19
             ],
             "projecao": {
                 "horizonte": 30,
-                "mediana": -0.05112,
+                "mediana": -0.05293,
                 "quantis": {
-                    "p5": -0.30386,
-                    "p10": -0.25427,
-                    "p25": -0.16368,
-                    "p75": 0.07577,
-                    "p90": 0.20405,
-                    "p95": 0.28752
+                    "p5": -0.30395,
+                    "p10": -0.25466,
+                    "p25": -0.16467,
+                    "p75": 0.07295,
+                    "p90": 0.20013,
+                    "p95": 0.28284
                 }
             }
         },
         "SOL": {
             "datas": [
-                "2025-12-19",
                 "2025-12-20",
                 "2025-12-21",
                 "2025-12-22",
@@ -2696,10 +2695,10 @@
                 "2026-12-15",
                 "2026-12-16",
                 "2026-12-17",
-                "2026-12-18"
+                "2026-12-18",
+                "2026-12-19"
             ],
             "fechamento": [
-                119.53,
                 126.19,
                 125.78,
                 126.02,
@@ -3063,18 +3062,19 @@
                 55.85,
                 54.84,
                 54.17,
-                57.37
+                56.02,
+                59.45
             ],
             "projecao": {
                 "horizonte": 30,
-                "mediana": -0.0587,
+                "mediana": -0.06015,
                 "quantis": {
-                    "p5": -0.32337,
-                    "p10": -0.27184,
-                    "p25": -0.17719,
-                    "p75": 0.07593,
-                    "p90": 0.21304,
-                    "p95": 0.30276
+                    "p5": -0.32636,
+                    "p10": -0.27459,
+                    "p25": -0.17942,
+                    "p75": 0.07551,
+                    "p90": 0.21383,
+                    "p95": 0.3044
                 }
             }
         }
