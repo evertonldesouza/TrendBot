@@ -2,10 +2,15 @@
 
 <!-- Descreva a motivação e os efeitos visíveis. -->
 
+## Plano e decisões
+
+<!-- Link para o plano aprovado ou explique por que uma mudança simples não o exige. -->
+
 ## Testes
 
 - [ ] Testes automatizados acrescentados ou ajustados para a mudança.
 - [ ] Suítes pertinentes executadas; resultados e limitações registrados abaixo.
+- [ ] Teste de regressão falhou pelo motivo esperado antes da correção, ou exceção explicada.
 - [ ] Quando viável, teste de regressão verificado por mutação.
 
 ## Segurança e compatibilidade

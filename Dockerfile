@@ -20,14 +20,14 @@ ENV PYTHONUNBUFFERED=1 \
 WORKDIR /app
 
 # dependências primeiro: muda pouco, e assim o cache do Docker reaproveita
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+COPY requirements.lock .
+RUN pip install --no-cache-dir --require-hashes -r requirements.lock
 
 # o pacote trendbot (núcleo quantitativo) e a app FastAPI
 COPY trendbot ./trendbot
 COPY app ./app
 # O painel da API carrega o mesmo núcleo que o GitHub Pages.
-COPY docs/comum.js ./docs/comum.js
+COPY docs/index.html docs/script.js docs/style.css docs/comum.js docs/portal.js docs/data.json docs/historico.json ./docs/
 
 # A porta do comando abaixo é 8000; para alterá-la, substitua o comando.
 EXPOSE 8000

@@ -23,11 +23,14 @@ jobs:
         with:
           python-version: '3.12'
           cache: 'pip'
+          cache-dependency-path: |
+            requirements.lock
+            requirements-dev.lock
 
       - name: Instalar dependências
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements-dev.txt
+          pip install --require-hashes -r requirements-dev.lock
 
       - name: Rodar testes
         run: pytest tests/ -v
@@ -41,6 +44,22 @@ jobs:
         env:
           PYTHONHASHSEED: 1
         run: pytest tests/ -q
+
+  documentacao:
+    name: Documentação
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Conferir README e histórico de mudanças
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: git diff --name-only "$BASE_SHA" HEAD | python3 scripts/verificar_documentacao.py
+
+      - name: Conferir estrutura dos planos de desenvolvimento
+        run: python3 scripts/verificar_plano.py desenvolvimento/modelos/plano.md desenvolvimento/planos/*.md
 
   painel:
     name: Painel (JS)
@@ -98,6 +117,9 @@ jobs:
         run: |
           curl -fsS http://127.0.0.1:8000/api/health
           curl -fsS http://127.0.0.1:8000/comum/comum.js | grep -q 'global.TB'
+          curl -fsS http://127.0.0.1:8000/ | grep -q 'portal-interativo'
+          curl -fsS http://127.0.0.1:8000/interativo | grep -q '/static/app.js'
+          curl -fsS http://127.0.0.1:8000/data.json > /dev/null
           docker exec trendbot python -c "import importlib.util; assert importlib.util.find_spec('pytest') is None"
 
       - name: Limpar
@@ -121,7 +143,7 @@ jobs:
       - name: Instalar auditor Python
         run: python -m pip install 'pip-audit>=2.9,<3'
       - name: Auditar dependências Python de produção e desenvolvimento
-        run: pip-audit -r requirements-dev.txt
+        run: pip-audit --require-hashes -r requirements-dev.lock
       - name: Auditar dependências JavaScript
         if: always()
         run: npm audit --audit-level=low
@@ -143,11 +165,14 @@ jobs:
         with:
           python-version: '3.12'
           cache: 'pip'
+          cache-dependency-path: |
+            requirements.lock
+            requirements-dev.lock
 
       - name: Instalar dependências
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt
+          pip install --require-hashes -r requirements.lock
 
       - name: Executar motor do TrendBot
         env:

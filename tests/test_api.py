@@ -209,3 +209,17 @@ def test_health_nao_expoe_erro_do_aquecimento(monkeypatch):
             assert "informação interna" not in str(api.health())
 
     asyncio.run(executar())
+
+
+def test_portal_publico_e_interativo_compartilham_endereco():
+    c = TestClient(api.app)
+    portal = c.get('/')
+    assert portal.status_code == 200
+    assert 'portal-interativo' in portal.text
+    assert c.get('/portal.js').status_code == 200
+    assert c.get('/data.json').status_code == 200
+    assert c.get('/historico.json').status_code == 200
+    interativo = c.get('/interativo')
+    assert interativo.status_code == 200
+    assert '/static/app.js' in interativo.text
+    assert c.get('/notas-privadas.txt').status_code == 404

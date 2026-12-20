@@ -91,14 +91,14 @@ substitui orientação financeira profissional.
 git clone https://github.com/evertonldesouza/TrendBot.git
 cd TrendBot
 python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
+pip install --require-hashes -r requirements.lock
 
 # relatório completo no terminal + JSON + gráficos
 python -m trendbot.cli --perfil moderado --capital 25000 --aporte 1000 \
     --carteira "BTC:12000,ETH:5000,SOL:3000,USD:5000"
 
 # painel interativo em http://localhost:8000
-uvicorn app.main:app --host 0.0.0.0 --port 8000
+uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
 Saída real do CLI (dados simulados, perfil Moderado):
@@ -422,12 +422,13 @@ Data,BTC,ETH,SOL
 ## API
 
 ```bash
-uvicorn app.main:app --host 0.0.0.0 --port 8000
+uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
 | Endpoint | Descrição |
 |---|---|
-| `GET /` | painel interativo |
+| `GET /` | portal com relatório publicado e acesso à simulação |
+| `GET /interativo` | painel de simulação da API |
 | `GET /api/health` | status do serviço |
 | `GET /api/opcoes` | catálogo de ativos e perfis |
 | `GET /api/relatorio` | relatório completo (querystring) |
@@ -473,7 +474,7 @@ git clone https://github.com/evertonldesouza/TrendBot.git
 cd TrendBot
 python -m venv .venv
 source .venv/bin/activate      # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+pip install --require-hashes -r requirements.lock
 ```
 
 ### CLI
@@ -494,8 +495,21 @@ Gera em `out/`: `relatorio.json`, `alocacao.png`, `risco.png`, `backtest.png` e
 ### Painel web
 
 ```bash
-uvicorn app.main:app --host 0.0.0.0 --port 8000
+uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
+
+### Portal e simulação
+
+O mesmo portal abre no GitHub Pages e na API. No Pages ele mostra somente o
+snapshot publicado; quando a API do TrendBot responde na mesma origem, aparece
+um botão para abrir a simulação dentro da página. O interativo também fica em
+`/interativo`. A interface usa o corpo de uma requisição POST para enviar a
+carteira, em vez de colocá-la na URL.
+
+Essa é uma **entrada unificada**, não uma reimplementação completa: a
+simulação ainda usa HTML, CSS e JavaScript próprios dentro de um iframe e o
+núcleo `docs/comum.js` é compartilhado. O snapshot incluído na imagem não se
+atualiza automaticamente com o Pages.
 
 ### Deploy (Docker)
 
@@ -504,7 +518,7 @@ ar em qualquer lugar que rode contêiner (Render, Railway, Fly.io, Cloud Run):
 
 ```bash
 docker build -t trendbot .
-docker run --rm -p 8000:8000 -e FONTE_DADOS=auto trendbot
+docker run --rm -p 127.0.0.1:8000:8000 -e FONTE_DADOS=auto trendbot
 curl localhost:8000/api/health
 ```
 
@@ -522,10 +536,11 @@ Algumas decisões do `Dockerfile`:
 - **Usuário não-root** (uid 1000), criado depois do `COPY` para não brigar com
   permissão.
 
-O `.dockerignore` exclui os JSON publicados e artefatos locais; o Dockerfile
-copia explicitamente `docs/comum.js`, necessário ao painel interativo. Só
-`requirements.txt` é instalado na imagem; dependências de teste ficam em
-`requirements-dev.txt`.
+O Dockerfile copia a interface e os arquivos públicos `data.json` e
+`historico.json`: esse snapshot é fixo no momento do build e pode ficar
+antigo; confira a data exibida. `docs/recomendacao.json` fica fora da imagem,
+pois pode conter dados de carteira. A simulação interativa usa a API. Apenas
+o lockfile de produção é instalado na imagem.
 
 **Nenhum deploy executa ordens.** O sistema devolve uma recomendação de
 alocação; a API não tem — e não deve ter — credencial de corretora.
@@ -573,8 +588,9 @@ essas proteções nem impedem esgotamento por requisições concorrentes.
   intervalo válido não garante que haja dados suficientes para previsão.
 - A API não devolve detalhes de exceções do motor ao cliente; logs do servidor
   podem conter detalhes e devem ter acesso restrito e retenção apropriada.
-- Informações de carteira no GET podem aparecer em logs e histórico de URLs;
-  prefira POST com HTTPS para dados sensíveis. O corpo do POST também pode ser
+- O painel interativo usa POST para evitar carteira na URL; clientes antigos
+  ainda podem usar GET, cujos parâmetros aparecem em logs e histórico.
+  Prefira POST com HTTPS para dados sensíveis. O corpo do POST também pode ser
   registrado por proxies: configure-os para não registrar dados sensíveis.
 - A imagem usa usuário não-root, sem dependências de teste. Não inclua segredos
   em commits, imagens, fixtures ou logs. Use variáveis de ambiente e um gestor
@@ -590,7 +606,7 @@ essas proteções nem impedem esgotamento por requisições concorrentes.
 Para desenvolver, instale as dependências adicionais e execute:
 
 ```bash
-pip install -r requirements-dev.txt
+pip install --require-hashes -r requirements-dev.lock
 pytest tests/ -v
 PYTHONHASHSEED=1 pytest tests/ -q
 npm ci
@@ -611,21 +627,33 @@ Não substitui testes em navegadores reais.
 
 ```bash
 python -m pip install 'pip-audit>=2.9,<3'
-pip-audit -r requirements-dev.txt
+pip-audit --require-hashes -r requirements-dev.lock
 npm audit --audit-level=low
 ```
 
-As auditorias precisam de rede. O Python usa faixas de versões, não um lockfile:
-`pip-audit` resolve dependências no momento da execução; o resultado pode não
-ser idêntico às versões de uma imagem já publicada. O npm audita o lockfile de
-ferramentas de desenvolvimento. Corrija ou atualize dependências com revisão e
-testes; falhas de rede também devem ser investigadas.
+As auditorias precisam de rede. `requirements.txt` e `requirements-dev.txt`
+expressam as faixas aceitas; `requirements.lock` e `requirements-dev.lock`
+fixam as versões transitivas e hashes usados pela imagem, CI e publicação
+Python. `pip-audit` verifica o lock de desenvolvimento (que inclui produção)
+e o npm audita o lockfile JavaScript. A imagem existente só recebe atualizações
+após reconstrução. Atualize locks com revisão, auditoria e testes; falhas de
+rede também devem ser investigadas.
+
+Para regenerar os dois locks em sequência, com `uv` instalado:
+
+```bash
+uv pip compile requirements.txt --universal --python-version 3.11 --generate-hashes -o requirements.lock
+uv pip compile requirements-dev.txt --universal --python-version 3.11 --generate-hashes -c requirements.lock -o requirements-dev.lock
+```
+
+O CI valida a instalação com Python 3.12; resoluções diferentes podem alterar
+versões e hashes. Não edite locks manualmente.
 
 ### A imagem Docker
 
 ```bash
 docker build -t trendbot .
-docker run --rm -p 8000:8000 trendbot
+docker run --rm -p 127.0.0.1:8000:8000 trendbot
 ```
 
 O CI constrói a imagem, espera o healthcheck ficar `healthy` e verifica que
@@ -660,12 +688,19 @@ O workflow `.github/workflows/daily_report.yml` roda em PRs para `main`,
 pushes em `main`, execução manual e diariamente às 13h UTC:
 
 1. `qualidade`: suíte Python duas vezes, incluindo outra semente de hash.
+   Em PRs, `documentacao` também exige alterações em `readme.md` e
+   `CHANGELOG.md` quando há mudanças funcionais; a verificação confere apenas
+   a presença de alterações, não sua qualidade.
 2. `painel` e `imagem`: testes JS e smoke test da imagem nos eventos não
    agendados.
 3. `seguranca`: `pip-audit` e `npm audit`; **falha o check no PR**. Em outros
    eventos o job é informativo, sem bloquear a publicação. Isso não configura
-   automaticamente proteção de branch: marque os checks obrigatórios nas
-   configurações do GitHub para exigir sua aprovação antes de mesclar.
+   automaticamente proteção de branch: configure os checks obrigatórios nas
+   configurações do GitHub para exigir sua aprovação antes de mesclar. Antes
+   de ativar qualquer regra, planeje uma exceção **restrita e testada** para a
+   identidade do job diário, que faz push dos dados: impor PRs ou checks a
+   todos os pushes pode impedir a publicação. Revalide também o acesso da
+   integração para administrar regras e o plano do repositório.
 4. `relatorio`: depende de `qualidade`, não da auditoria. Fora de PR, executa
    `trendbot_engine.py` e publica os dados legados em `docs/data.json` e
    `docs/historico.json`, além da recomendação quando disponível. A publicação
@@ -773,6 +808,16 @@ comportando agora.
 
 ## Padrão de contribuição e documentação
 
+O [fluxo de desenvolvimento](desenvolvimento/FLUXO.md), inspirado nas ideias
+públicas do [Superpowers](https://github.com/obra/superpowers), organiza
+entendimento, plano, testes, revisão e entrega sem depender de plugin ou
+ferramenta de agentes específica. Mudanças relevantes usam o
+[modelo de plano](desenvolvimento/modelos/plano.md); o CI verifica a estrutura
+dos planos, não sua qualidade nem aprovação.
+
+Há uma [proposta não aprovada de análise por etapas especializadas](desenvolvimento/planos/analise-por-etapas.md).
+Ela ainda não está implementada, não usa LLM e não autoriza execução de ordens.
+
 Para cada melhoria, correção ou mudança de comportamento:
 
 1. Atualize este README quando instalação, configuração, API, arquitetura ou
@@ -810,12 +855,15 @@ TrendBot/
 │   ├── main.py                   # API FastAPI
 │   └── static/                   # painel (HTML/CSS/JS puro, SVG próprio)
 ├── tests/                        # testes Python e checagem dos dois painéis
+├── desenvolvimento/             # fluxo, modelo e propostas de planos
 ├── docs/                         # GitHub Pages e núcleo JS compartilhado
 ├── trendbot_engine.py            # compatibilidade com o pipeline v1
 ├── trendbot_coleta.py            # compatibilidade com a coleta v1
 ├── limpar_historico.py           # utilitário: remove duplicatas do histórico
-├── requirements.txt              # dependências de produção
-├── requirements-dev.txt          # dependências de desenvolvimento
+├── requirements.txt              # faixas de dependências de produção
+├── requirements-dev.txt          # faixas de desenvolvimento
+├── requirements.lock             # versões e hashes de produção
+├── requirements-dev.lock         # versões e hashes para desenvolvimento
 ├── SECURITY.md                   # política e limitações de segurança
 ├── CHANGELOG.md                  # histórico de mudanças
 └── readme.md

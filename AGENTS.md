@@ -15,14 +15,14 @@ Nomes de código, docstrings e logs: português também (o projeto é todo em pt
 ## Comandos
 
 ```bash
-pip install -r requirements-dev.txt
+pip install --require-hashes -r requirements-dev.lock
 
 # relatório completo no terminal + JSON + PNGs em out/
 python -m trendbot.cli --perfil moderado --capital 25000 --aporte 1000 \
     --carteira "BTC:12000,ETH:5000,USD:5000"
 
 # painel interativo (API + estáticos em app/static/)
-uvicorn app.main:app --host 0.0.0.0 --port 8000
+uvicorn app.main:app --host 127.0.0.1 --port 8000
 
 # testes Python (rodam offline)
 pytest tests/ -v
@@ -33,7 +33,7 @@ node tests/painel/check.mjs
 
 # imagem da API
 docker build -t trendbot .
-docker run --rm -p 8000:8000 trendbot
+docker run --rm -p 127.0.0.1:8000:8000 trendbot
 
 # pipeline legado (GitHub Actions / GitHub Pages)
 python trendbot_engine.py
@@ -60,23 +60,14 @@ python trendbot_engine.py
 | `tests/painel/check.mjs` | checagem dos dois painéis com jsdom |
 | `trendbot_engine.py` | compatibilidade com o pipeline v1 (Actions/Pages) |
 
-### Atenção: são dois painéis, um núcleo
+### Portal único, duas implementações
 
-Existem duas páginas, servidas de formas diferentes:
-
-| | `docs/` | `app/static/` |
-|---|---|---|
-| Servido por | GitHub Pages (branch, sem build) | FastAPI (`/`, `/static`) |
-| Dados | `data.json` / `historico.json` prontos | `/api/relatorio` sob demanda |
-| Uso | público, sempre no ar | interativo (perfil, capital, carteira) |
-
-O que é **compartilhado** está em `docs/comum.js`: catálogo de moedas,
-formatação, paleta e o leque de projeção. O arquivo mora em `docs/` porque o
-Pages não tem build — e a API serve esse mesmo arquivo em `/comum`, sem cópia.
-
-Cada página ainda tem seu HTML e seu script próprios, então **uma correção de
-layout num não chega no outro**. O que não diverge mais é o núcleo. O CI roda
-`tests/painel/check.mjs`, que valida os dois em todo PR.
+`docs/index.html` é a entrada pública e também a raiz da API. Quando a API
+está disponível na mesma origem, `docs/portal.js` abre `/interativo` num iframe;
+no Pages, o portal continua mostrando o snapshot publicado. A simulação ainda
+possui seu HTML e estilo em `app/static/`: não apresente isso como uma única
+implementação visual. `docs/comum.js` é o núcleo compartilhado. A imagem inclui
+um snapshot fixo no build, sem `recomendacao.json`. Teste os dois modos.
 
 ## Regras de ouro do projeto
 
@@ -106,6 +97,14 @@ layout num não chega no outro**. O que não diverge mais é o núcleo. O CI rod
 - **verifique o teste por mutação**: reverta a correção e confirme que o teste
   falha. Teste que passa com o defeito de volta não está segurando nada.
 
+## Fluxo de desenvolvimento
+
+Siga `desenvolvimento/FLUXO.md`: entender antes de implementar, planejar
+mudanças relevantes, testar com evidências e revisar o diff. O fluxo é
+proporcional ao risco e não altera as instruções da plataforma sobre branches,
+permissões ou aprovação. Use o plano em `desenvolvimento/modelos/plano.md`.
+Propostas não aprovadas não são autorização para implementá-las.
+
 ## Em toda melhoria
 
 - Atualize `readme.md` para mudanças de instalação, configuração, contrato,
@@ -115,6 +114,7 @@ layout num não chega no outro**. O que não diverge mais é o núcleo. O CI rod
 - Revise segurança, privacidade, dependências e compatibilidade do pipeline
   legado; siga `SECURITY.md` e o modelo de PR. A API não possui autenticação,
   TLS ou rate limiting — não apresente essas proteções como implementadas.
+- Em mudanças de dependências, regenere e teste os dois locks com hashes.
 - Preserve a política de CI: auditoria bloqueia o check em PR, mas não a
   publicação diária; testes Python continuam condicionando a publicação.
 

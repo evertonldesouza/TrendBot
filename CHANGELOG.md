@@ -6,6 +6,29 @@ mercado real.
 
 ## Não lançado
 
+### Fluxo de desenvolvimento e proposta de análise
+
+- Fluxo proporcional ao risco para entendimento, planejamento, testes,
+  revisão e documentação, inspirado em ideias públicas do Superpowers, sem
+  instalar plugins nem depender de subagentes.
+- Modelo de plano e validador de estrutura executado em PRs; o check não
+  substitui aprovação, revisão ou testes do conteúdo.
+- Proposta de análise financeira por etapas especializadas, ainda não aprovada
+  nem implementada, preservando limites do modelo e do pipeline diário.
+
+### Portal, privacidade e dependências
+
+- Página inicial compartilhada entre Pages e API, com botão para abrir o painel
+  interativo em iframe quando a API está acessível. HTML/CSS/JS da simulação
+  continuam separados; o snapshot na imagem é o do momento do build.
+- O painel interativo envia a carteira por POST, evitando dados na URL. HTTPS,
+  autenticação e limitação de requisições continuam dependendo de infraestrutura
+  externa antes de exposição pública.
+- Locks Python de produção e desenvolvimento com hashes; CI e imagem instalam
+  as versões fixadas. O CI verifica alterações no README e no histórico em PRs
+  funcionais, sem substituir revisão humana.
+
+
 ### Segurança e API
 
 - Limites de 200 a 3000 dias, 32 ativos/posições e tamanhos de entrada para o

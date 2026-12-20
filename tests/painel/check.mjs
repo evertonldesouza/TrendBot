@@ -205,7 +205,9 @@ const dom2 = new JSDOM(ler('app/static/index.html'), {
     runScripts: 'dangerously', url: 'https://trendbot.test/',
 });
 const w2 = dom2.window;
-w2.fetch = (url) => {
+const requisicoesApi = [];
+w2.fetch = (url, options) => {
+    requisicoesApi.push({ url: String(url), options });
     const u = String(url);
     if (u.startsWith('/api/opcoes')) {
         return Promise.resolve({ ok: true, json: () => Promise.resolve(opcoes) });
@@ -229,6 +231,15 @@ injeta2(ler('docs/comum.js'));
 injeta2(jsApi);
 await w2.eval('init()');
 
+const relatorioReq = requisicoesApi.find((r) => r.url.startsWith('/api/relatorio'));
+if (!relatorioReq || relatorioReq.url !== '/api/relatorio' || relatorioReq.options?.method !== 'POST') {
+    falhar('dados de carteira não foram enviados por POST sem query string');
+} else {
+    const pedido = JSON.parse(relatorioReq.options.body);
+    if (pedido.carteira?.posicoes?.BTC !== 12000 || pedido.carteira?.caixa !== 5000) falhar('carteira não chegou ao corpo do POST');
+    else ok('carteira enviada no corpo do POST, não na URL');
+}
+
 const doc2 = w2.document;
 const erro2 = doc2.getElementById('error');
 if (erro2 && !erro2.hidden) falhar(`painel interativo mostrou erro: ${erro2.textContent.trim()}`);
@@ -248,6 +259,36 @@ if (lequesApi.length !== cardsApi.length) {
 }
 
 if (erros2.length) falhar(`erro de JS no painel interativo: ${erros2.join('; ')}`);
+
+console.log('\nportal unificado');
+async function testarPortal(comApi) {
+    const portal = new JSDOM(html, { runScripts: 'dangerously', url: 'https://trendbot.test/' });
+    portal.window.fetch = async () => comApi
+        ? { ok: true, json: async () => opcoes }
+        : { ok: false, status: 404 };
+    const script = portal.window.document.createElement('script');
+    script.textContent = ler('docs/portal.js');
+    portal.window.document.body.appendChild(script);
+    await new Promise((resolve) => setTimeout(resolve, 10));
+    const secao = portal.window.document.getElementById('portal-interativo');
+    const botao = portal.window.document.getElementById('portal-abrir');
+    const quadro = portal.window.document.getElementById('portal-frame');
+    if (!comApi) {
+        if (!secao.hidden || quadro.hasAttribute('src')) falhar('portal não degradou sem API');
+        else ok('sem API mantém somente o relatório publicado');
+    } else {
+        if (secao.hidden || quadro.hasAttribute('src')) falhar('portal disponível ou carregamento antecipado incorretos');
+        botao.click();
+        if (quadro.hidden || quadro.getAttribute('src') !== '/interativo' || botao.getAttribute('aria-expanded') !== 'true') {
+            falhar('botão não abriu a simulação interativa');
+        } else ok('com API abre o painel interativo sob demanda');
+        botao.click();
+        if (!quadro.hidden || botao.getAttribute('aria-expanded') !== 'false') falhar('botão não fechou o painel');
+    }
+    portal.window.close();
+}
+await testarPortal(false);
+await testarPortal(true);
 
 console.log(falhas === 0 ? '\nOK: os dois painéis íntegros' : `\n${falhas} falha(s)`);
 process.exit(falhas === 0 ? 0 : 1);
