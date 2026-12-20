@@ -1,5 +1,5 @@
 {
-    "ultima_atualizacao": "20/12/2026 15:13",
+    "ultima_atualizacao": "20/12/2026 17:39",
     "fonte": {
         "detalhes": [],
         "id": "coingecko",
@@ -9,15 +9,15 @@
     },
     "modelo": {
         "n_assets": 4,
-        "avg_skill": 0.05545015725530243,
+        "avg_skill": 0.053392323462938096,
         "avg_hit_rate": 0.4455128205128205,
-        "avg_coverage": 0.55,
+        "avg_coverage": 0.5,
         "observations": 28,
         "verdict": "Modelo com habilidade marginal, mas positiva, fora da amostra.",
         "notes": [
             "Ainda assim, a vantagem é pequena: use o modelo para calibrar tamanho, não para apostar.",
             "A validação rodou com apenas 28 pontos fora da amostra: a estimativa de habilidade é ruidosa, e o peso do modelo já vem descontado por isso.",
-            "Intervalos de 90% cobriram 55% dos resultados reais — subestimação de cauda. Trate o risco como maior que o reportado."
+            "Intervalos de 90% cobriram 50% dos resultados reais — subestimação de cauda. Trate o risco como maior que o reportado."
         ]
     },
     "calibracao": {
@@ -34,53 +34,53 @@
             "previsao": "0.13",
             "confianca_min": "0.12",
             "confianca_max": "0.14",
-            "variacao": "-1.11",
+            "variacao": "-1.10",
             "status": "VENDA",
             "emoji": "🚨",
             "grafico": "ADA",
-            "conviccao": -0.101,
+            "conviccao": -0.1,
             "regime": "risco-desligado",
             "peso_modelo": 0.0
         },
         {
             "moeda": "BTC",
-            "preco": "46,185.97",
-            "previsao": "45,971.89",
-            "confianca_min": "43,379.38",
-            "confianca_max": "47,185.64",
+            "preco": "46,748.93",
+            "previsao": "46,533.78",
+            "confianca_min": "43,909.77",
+            "confianca_max": "47,909.44",
             "variacao": "-0.46",
             "status": "NEUTRO",
             "emoji": "⚖️",
             "grafico": "BTC",
-            "conviccao": -0.081,
+            "conviccao": -0.079,
             "regime": "risco-desligado",
             "peso_modelo": 0.02
         },
         {
             "moeda": "ETH",
-            "preco": "1,524.68",
-            "previsao": "1,511.42",
-            "confianca_min": "1,451.41",
-            "confianca_max": "1,555.44",
+            "preco": "1,546.78",
+            "previsao": "1,533.39",
+            "confianca_min": "1,472.52",
+            "confianca_max": "1,583.95",
             "variacao": "-0.87",
             "status": "NEUTRO",
             "emoji": "⚖️",
             "grafico": "ETH",
-            "conviccao": -0.08,
+            "conviccao": -0.078,
             "regime": "risco-desligado",
             "peso_modelo": 0.02
         },
         {
             "moeda": "SOL",
-            "preco": "59.87",
-            "previsao": "59.18",
-            "confianca_min": "55.51",
-            "confianca_max": "61.13",
+            "preco": "60.23",
+            "previsao": "59.54",
+            "confianca_min": "55.85",
+            "confianca_max": "61.50",
             "variacao": "-1.15",
             "status": "VENDA",
             "emoji": "🚨",
             "grafico": "SOL",
-            "conviccao": -0.081,
+            "conviccao": -0.08,
             "regime": "risco-desligado",
             "peso_modelo": 0.01
         }
@@ -823,14 +823,14 @@
             ],
             "projecao": {
                 "horizonte": 30,
-                "mediana": -0.08185,
+                "mediana": -0.08111,
                 "quantis": {
-                    "p5": -0.36298,
-                    "p10": -0.30899,
-                    "p25": -0.20885,
-                    "p75": 0.06442,
-                    "p90": 0.21531,
-                    "p95": 0.31501
+                    "p5": -0.36283,
+                    "p10": -0.30874,
+                    "p25": -0.20839,
+                    "p75": 0.06552,
+                    "p90": 0.21682,
+                    "p95": 0.31679
                 }
             }
         },
@@ -1567,18 +1567,18 @@
                 43997.73,
                 44773.93,
                 45715.36,
-                46185.97
+                46748.93
             ],
             "projecao": {
                 "horizonte": 30,
-                "mediana": -0.05205,
+                "mediana": -0.05111,
                 "quantis": {
-                    "p5": -0.29363,
-                    "p10": -0.24594,
-                    "p25": -0.15921,
-                    "p75": 0.06803,
-                    "p90": 0.18874,
-                    "p95": 0.26695
+                    "p5": -0.2936,
+                    "p10": -0.24575,
+                    "p25": -0.1587,
+                    "p75": 0.06951,
+                    "p90": 0.19079,
+                    "p95": 0.26939
                 }
             }
         },
@@ -2315,18 +2315,18 @@
                 1359.26,
                 1435.5,
                 1514.81,
-                1524.68
+                1546.78
             ],
             "projecao": {
                 "horizonte": 30,
-                "mediana": -0.05366,
+                "mediana": -0.05254,
                 "quantis": {
-                    "p5": -0.30199,
-                    "p10": -0.25316,
-                    "p25": -0.16411,
-                    "p75": 0.07059,
-                    "p90": 0.19595,
-                    "p95": 0.2774
+                    "p5": -0.30183,
+                    "p10": -0.25283,
+                    "p25": -0.16344,
+                    "p75": 0.07227,
+                    "p90": 0.19824,
+                    "p95": 0.28011
                 }
             }
         },
@@ -3063,18 +3063,18 @@
                 54.17,
                 56.02,
                 57.69,
-                59.87
+                60.23
             ],
             "projecao": {
                 "horizonte": 30,
-                "mediana": -0.05935,
+                "mediana": -0.05888,
                 "quantis": {
-                    "p5": -0.32451,
-                    "p10": -0.27291,
-                    "p25": -0.17809,
-                    "p75": 0.07562,
-                    "p90": 0.21313,
-                    "p95": 0.30313
+                    "p5": -0.32477,
+                    "p10": -0.27305,
+                    "p25": -0.17798,
+                    "p75": 0.07654,
+                    "p90": 0.21454,
+                    "p95": 0.30489
                 }
             }
         }
