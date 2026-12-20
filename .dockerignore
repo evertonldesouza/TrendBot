@@ -10,11 +10,9 @@ __pycache__
 .coverage
 htmlcov
 
-# dados publicados: a API não lê, e o painel interativo busca do servidor.
-# Só os JSON saem — o RESTO de docs/ tem de entrar, porque é lá que mora o
-# núcleo compartilhado (docs/comum.js), servido pela API em /comum. Excluir
-# o diretório inteiro derruba o painel interativo com TB is not defined.
-docs/*.json
+# A imagem precisa do snapshot público para a página inicial. Não inclua
+# recomendações locais, que podem conter informações de carteira.
+docs/recomendacao.json
 
 # resultado de execução local
 out

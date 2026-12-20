@@ -262,7 +262,25 @@ def relatorio_post(req: RelatorioRequest) -> JSONResponse:
 
 @app.get("/")
 def index() -> FileResponse:
+    return FileResponse(os.path.join(DOCS_DIR, "index.html"))
+
+
+@app.get("/interativo", include_in_schema=False)
+def interativo() -> FileResponse:
     return FileResponse(os.path.join(STATIC_DIR, "index.html"))
+
+
+# Somente os recursos públicos necessários ao portal, sem expor docs/ inteiro.
+_RECURSOS_PUBLICOS = {"script.js", "style.css", "comum.js", "portal.js",
+                      "data.json", "historico.json", "recomendacao.json"}
+
+
+@app.get("/{arquivo}", include_in_schema=False)
+def recurso_publico(arquivo: str) -> FileResponse:
+    caminho = os.path.join(DOCS_DIR, arquivo)
+    if arquivo not in _RECURSOS_PUBLICOS or not os.path.isfile(caminho):
+        raise HTTPException(status_code=404, detail="Arquivo não encontrado.")
+    return FileResponse(caminho)
 
 
 # estáticos em /static (o painel referencia /static/app.js e /static/styles.css)

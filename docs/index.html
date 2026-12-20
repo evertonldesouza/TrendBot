@@ -23,6 +23,13 @@
 
     <main class="container" role="main" aria-label="Painel de previsoes">
 
+        <section id="portal-interativo" hidden aria-label="Painel interativo">
+            <h2>Simulação interativa</h2>
+            <p>Use a API local para simular outras carteiras e perfis. Dados simulados são identificados no relatório.</p>
+            <button type="button" id="portal-abrir" aria-expanded="false" aria-controls="portal-frame">Abrir painel interativo</button>
+            <iframe id="portal-frame" title="Painel interativo de simulação" hidden></iframe>
+        </section>
+
         <div id="fonte-banner" class="fonte-banner" role="status" aria-live="polite" hidden></div>
 
         <section class="model-card" id="model-card" role="region" aria-label="Avaliacao do modelo" hidden>
@@ -209,5 +216,6 @@
 
     <script src="comum.js"></script>
     <script src="script.js"></script>
+    <script src="portal.js"></script>
 </body>
 </html>

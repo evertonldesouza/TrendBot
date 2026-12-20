@@ -64,7 +64,7 @@ async function init() {
   $("#in-dias").value = state.dias;
 
   $("#btn-apply").addEventListener("click", () => coletarEEnviar());
-  $("#btn-recalc").addEventListener("click", () => carregar(true));
+  $("#btn-recalc").addEventListener("click", () => carregar());
   $("#btn-add-pos").addEventListener("click", () => {
     const livre = state.catalogo.find(
       (a) => a.symbol !== "USD" && !(a.symbol in state.posicoes));
@@ -92,7 +92,7 @@ async function init() {
     renderAlocacao();
   });
 
-  await carregar(false);
+  await carregar();
 }
 
 function atualizaDescPerfil() {
@@ -166,29 +166,27 @@ function coletarEEnviar() {
   state.fonte = $("#in-fonte").value;
   state.dias = Number($("#in-dias").value) || 1095;
   state.backtest = $("#in-backtest").checked;
-  carregar(true);
+  carregar();
 }
 
-function montaURL(force) {
-  const p = new URLSearchParams({
+function montaSolicitacao() {
+  return {
     perfil: state.perfil,
-    ativos: state.ativos.join(","),
-    dias: String(state.dias),
+    ativos: state.ativos,
+    dias: state.dias,
     fonte: state.fonte,
-    capital: String(state.capital),
-    aporte: String(state.aporte),
-    backtest: state.backtest ? "1" : "0",
-  });
-  const pos = Object.entries(state.posicoes).filter(([, v]) => v > 0)
-    .map(([k, v]) => `${k}:${v}`);
-  if (state.caixa > 0) pos.push(`USD:${state.caixa}`);
-  if (pos.length) p.set("carteira", pos.join(","));
-  if (force) p.set("_", String(Date.now()));
-  return `/api/relatorio?${p.toString()}`;
+    backtest: state.backtest,
+    carteira: {
+      capital: state.capital,
+      aporte_mensal: state.aporte,
+      posicoes: Object.fromEntries(Object.entries(state.posicoes).filter(([, v]) => v > 0)),
+      caixa: state.caixa,
+    },
+  };
 }
 
 /* ------------------------------------------------------------- carregar */
-async function carregar(force) {
+async function carregar() {
   $("#loading").hidden = false;
   $("#results").hidden = true;
   $("#error").hidden = true;
@@ -196,7 +194,11 @@ async function carregar(force) {
   btn.disabled = true;
   btn.textContent = "Calculando…";
   try {
-    const resp = await fetch(montaURL(force));
+    const resp = await fetch("/api/relatorio", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(montaSolicitacao()),
+    });
     const data = await resp.json();
     if (!resp.ok) throw new Error(data.detail || "Erro ao gerar relatório");
     state.data = data;
