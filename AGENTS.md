@@ -49,6 +49,7 @@ python trendbot_engine.py
 | `trendbot/indicators.py` | indicadores técnicos e estatísticos |
 | `trendbot/forecast.py` | features, ridge, walk-forward, quantis de erro |
 | `trendbot/risk.py` | covariância, VaR/CVaR, paridade de risco, estresse |
+| `trendbot/multiativos.py` | consolidação manual de valores BRL/USD, sem consulta de preços |
 | `trendbot/advisor.py` | orçamento de risco, alocação, hedge, ordens, narrativa |
 | `trendbot/backtest.py` | comparação de estratégias com custos |
 | `trendbot/report.py` | gráficos PNG e payload JSON |

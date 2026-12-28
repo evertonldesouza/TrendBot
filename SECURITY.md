@@ -51,3 +51,26 @@ precisam registrar justificativa e prazo de revisão.
    acesso sem credenciais, abuso e indisponibilidade antes de divulgar o URL.
 4. A API e o Uvicorn não implementam essas proteções por conta própria; um
    comando de exemplo local não configura produção.
+
+## Diagnóstico manual multiativos
+
+`POST /api/multiativos/diagnostico` recebe valores manuais de carteira e câmbio.
+A aplicação não grava nem inclui o diagnóstico no cache e retorna
+`Cache-Control: no-store`. Servidores, proxies e ferramentas externas podem
+registrar o corpo: desative essa coleta. Sem autenticação, TLS e controle de
+requisições externos, não exponha a API nem use dados privados pela internet.
+
+## Vulnerabilidade pendente em Pillow
+
+A auditoria identificou `CVE-2026-137940` (`GHSA-rr9w-vmjp-9cg9`) em
+Pillow 13.0.0, dependência transitiva do Matplotlib. O advisory consultado
+abrange versões até 13.0.0 e não informa versão corrigida publicada. O gatilho
+relatado envolve operações `ImageMath` de divisão ou módulo em imagens
+específicas; uma busca no código do TrendBot não encontrou uso direto de
+`ImageMath`, mas isso **não demonstra ausência de risco** em dependências.
+
+O check de auditoria em PR permanece bloqueante e **não foi configurada
+exceção**. Evite introduzir processamento de imagens não confiáveis enquanto a
+pendência existir. Acompanhe o advisory e, quando houver uma versão corrigida
+publicada, atualize ambos os locks, rode as auditorias e testes e remova esta
+pendência somente após a verificação. Não anuncie o pacote atual como corrigido.
