@@ -1,0 +1,11 @@
+.multi-container { max-width: 1100px; margin: 24px auto; padding: 0 16px; }
+.multi-card { padding: 22px; margin-bottom: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.multi-card h2, .multi-card h3 { margin-bottom: 12px; }
+.multi-card p { margin: 10px 0; line-height: 1.5; }
+.multi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 12px; }
+.multi-posicao { border: 1px solid #30363d; border-radius: 8px; padding: 14px; margin: 12px 0; }
+.multi-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.multi-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+.multi-table th, .multi-table td { text-align: left; padding: 8px; border-bottom: 1px solid #30363d; }
+.multi-overflow { overflow-x: auto; }
+#multiativos-erro { color: #f85149; }

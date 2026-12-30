@@ -10,11 +10,9 @@
 
 FROM python:3.12-slim
 
-# matplotlib precisa de um backend sem tela; o Agg já é o padrão quando não há
-# display, mas deixar explícito evita surpresa em imagem enxuta.
+# Os gráficos são renderizados localmente, sem servidor gráfico ou navegador.
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
-    MPLBACKEND=Agg \
     PORT=8000
 
 WORKDIR /app

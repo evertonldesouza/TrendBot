@@ -6,7 +6,7 @@ Nomes de código, docstrings e logs: português também (o projeto é todo em pt
 
 ## Stack
 
-- Python 3.12 (`numpy`, `pandas`, `requests`, `python-dotenv`, `matplotlib`,
+- Python 3.12 (`numpy`, `pandas`, `requests`, `python-dotenv`, `vl-convert-python`,
   `fastapi`, `uvicorn`, `pydantic`). `scipy` e `scikit-learn` **não** são usados
   — ficaram listados por inércia e saíram.
 - Frontend: HTML/CSS/JS puro, gráficos em SVG escritos à mão (sem CDN, sem build)
@@ -49,6 +49,7 @@ python trendbot_engine.py
 | `trendbot/indicators.py` | indicadores técnicos e estatísticos |
 | `trendbot/forecast.py` | features, ridge, walk-forward, quantis de erro |
 | `trendbot/risk.py` | covariância, VaR/CVaR, paridade de risco, estresse |
+| `trendbot/multiativos.py` | consolidação manual de valores BRL/USD, sem consulta de preços |
 | `trendbot/advisor.py` | orçamento de risco, alocação, hedge, ordens, narrativa |
 | `trendbot/backtest.py` | comparação de estratégias com custos |
 | `trendbot/report.py` | gráficos PNG e payload JSON |

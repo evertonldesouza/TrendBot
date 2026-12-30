@@ -119,6 +119,8 @@ jobs:
           curl -fsS http://127.0.0.1:8000/comum/comum.js | grep -q 'global.TB'
           curl -fsS http://127.0.0.1:8000/ | grep -q 'portal-interativo'
           curl -fsS http://127.0.0.1:8000/interativo | grep -q '/static/app.js'
+          curl -fsS http://127.0.0.1:8000/multiativos | grep -q 'multiativos-form'
+          curl -fsS http://127.0.0.1:8000/static/multiativos.js > /dev/null
           curl -fsS http://127.0.0.1:8000/data.json > /dev/null
           docker exec trendbot python -c "import importlib.util; assert importlib.util.find_spec('pytest') is None"
 

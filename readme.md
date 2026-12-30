@@ -433,6 +433,8 @@ uvicorn app.main:app --host 127.0.0.1 --port 8000
 | `GET /api/opcoes` | catálogo de ativos e perfis |
 | `GET /api/relatorio` | relatório completo (querystring) |
 | `POST /api/relatorio` | relatório completo (JSON) |
+| `GET /multiativos` | diagnóstico manual de carteira mista |
+| `POST /api/multiativos/diagnostico` | consolidação manual BRL/USD (JSON) |
 | `GET /docs` | documentação OpenAPI automática |
 
 Exemplo:
@@ -498,6 +500,49 @@ Gera em `out/`: `relatorio.json`, `alocacao.png`, `risco.png`, `backtest.png` e
 uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
+### Diagnóstico manual de carteira multiativos
+
+A API oferece um primeiro diagnóstico de posições em ações, ETFs, cripto, caixa
+e outros ativos brasileiros ou americanos. Abra `http://127.0.0.1:8000/multiativos`
+ou use o link no portal quando a API estiver disponível. Informe **o valor
+monetário total de cada posição**, sua moeda, mercado e data; não é quantidade
+nem preço por unidade. A ferramenta **não consulta nem valida cotações, tickers
+ou câmbio**, não calcula risco ou previsão multiativos e não executa ordens.
+
+Selecione BRL ou USD como moeda-base. Para misturar moedas, informe manualmente
+a taxa em **BRL por 1 USD** e sua data; conversões usam a taxa declarada, sem
+spread ou impostos. Se ela estiver ausente, anterior em mais de sete dias
+corridos à referência, ou houver posição com valor informado há mais de sete
+dias, o total e os percentuais ficam indisponíveis. Datas posteriores à data de
+referência e referência futura são rejeitadas. O limite de sete dias é uma
+regra conservadora, não um calendário de pregões nem garantia de atualidade.
+Todos os valores são manuais; informar uma data antiga como referência não os
+transforma em preços de mercado verificados. Percentuais são aproximados e o
+total é arredondado **depois da soma**, de modo que os valores exibidos em
+cada linha podem diferir por centavos da soma. Sem total positivo exibível, os
+percentuais ficam indisponíveis.
+
+Exemplo de API com valores **fictícios**, sem qualquer cotação real:
+
+```bash
+curl -X POST http://127.0.0.1:8000/api/multiativos/diagnostico \
+  -H 'Content-Type: application/json' \
+  -d '{"moeda_base":"BRL","data_referencia":"2024-01-08",
+       "cambio":{"usd_brl":"5.00","data":"2024-01-05"},
+       "posicoes":[
+         {"ticker":"PETR4","mercado":"B3","tipo":"acao","moeda":"BRL","valor":"1000","data":"2024-01-05"},
+         {"ticker":"AAPL","mercado":"NASDAQ","tipo":"acao","moeda":"USD","valor":"100","data":"2024-01-05"}
+       ]}'
+```
+
+A resposta identifica dados manuais, retornando valores decimais como strings,
+participações e avisos. Os dados da carteira são enviados no corpo do POST,
+processados sem persistência ou cache de aplicação, com `Cache-Control: no-store`.
+Proxies e servidores podem registrar corpos de requisição: configure-os para
+não fazê-lo. Não envie carteiras privadas a serviços públicos desprotegidos.
+A integração futura de fontes gratuitas depende de verificar cobertura,
+licença, disponibilidade e atraso; não é uma funcionalidade existente.
+
 ### Portal e simulação
 
 O mesmo portal abre no GitHub Pages e na API. No Pages ele mostra somente o
@@ -526,8 +571,10 @@ Algumas decisões do `Dockerfile`:
 
 - **Sem segredo nenhum na imagem.** O único opcional é `COINGECKO_API_KEY`, que
   entra por variável de ambiente em tempo de execução — nunca no build.
-- **`MPLBACKEND=Agg`.** Os gráficos rodam sem tela; numa imagem enxuta, sem
-  isso o matplotlib procura um display que não existe.
+- **Gráficos locais.** O renderizador `vl-convert-python` gera PNGs sem
+  navegador ou display; as especificações usam dados embutidos e o renderizador
+  é configurado para restringir URLs externas. Os binários não estão disponíveis
+  para todas as plataformas.
 - **Porta:** a imagem inicia o Uvicorn na porta 8000. Para usar outra,
   substitua o comando do contêiner e mapeie a porta correspondente; apenas
   definir `PORT` não altera o comando padrão da imagem.
@@ -573,6 +620,11 @@ DATA_DIR=data
 ---
 
 ## Segurança
+
+**Segurança de dependências:** os locks desta versão não incluem Pillow nem
+Matplotlib; versões anteriores usam Pillow afetado por `CVE-2026-137940`.
+A auditoria de PR continua bloqueante e atualizações exigem reconstruir a
+imagem; detalhes e limitações estão em [SECURITY.md](SECURITY.md).
 
 A API é uma ferramenta de análise, **não um serviço pronto para exposição
 pública**: não há autenticação, autorização nem limitação de requisições na
@@ -817,6 +869,10 @@ dos planos, não sua qualidade nem aprovação.
 
 Há uma [proposta não aprovada de análise por etapas especializadas](desenvolvimento/planos/analise-por-etapas.md).
 Ela ainda não está implementada, não usa LLM e não autoriza execução de ordens.
+A expansão para ações e ETFs do Brasil e dos EUA está descrita no
+[plano multiativos](desenvolvimento/planos/multiativos-brasil-eua.md). O
+primeiro diagnóstico manual está disponível; fontes gratuitas, risco e
+previsão para os novos mercados ainda não estão implementados.
 
 Para cada melhoria, correção ou mudança de comportamento:
 

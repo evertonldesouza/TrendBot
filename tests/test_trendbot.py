@@ -1378,9 +1378,6 @@ def test_grafico_de_previsao_gera_o_arquivo(tmp_path):
     Passou despercebido porque o chamador engole a exceção com um warning — os
     alerta_*.png simplesmente deixavam de existir.
     """
-    import matplotlib
-    matplotlib.use("Agg")
-
     from trendbot import report
     from trendbot.forecast import forecast_universe, HORIZONS
 
