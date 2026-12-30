@@ -290,5 +290,47 @@ async function testarPortal(comApi) {
 await testarPortal(false);
 await testarPortal(true);
 
+console.log('\ndiagnóstico multiativos');
+const dom3 = new JSDOM(ler('app/static/multiativos.html'), {
+    runScripts: 'dangerously', url: 'https://trendbot.test/multiativos',
+});
+const w3 = dom3.window;
+let pedidoMulti;
+w3.fetch = async (url, options) => {
+    pedidoMulti = { url: String(url), ...options };
+    return { ok: true, json: async () => ({
+        status: 'completo', moeda_base: 'BRL', total: '1500.00', avisos: [],
+        posicoes: [{ticker: 'PETR4', mercado: 'B3', moeda: 'BRL', valor: '1500',
+                    data: '2024-01-08', valor_base: '1500.00', participacao_pct: '100.00'}],
+    }) };
+};
+const tagMulti = w3.document.createElement('script');
+tagMulti.textContent = ler('app/static/multiativos.js');
+w3.document.body.appendChild(tagMulti);
+w3.document.querySelector('#data-referencia').value = '2024-01-08';
+w3.document.querySelector('[name=ticker]').value = 'PETR4';
+w3.document.querySelector('[name=valor]').value = '1500';
+w3.document.querySelector('[name=data]').value = '2024-01-08';
+w3.document.querySelector('#multiativos-form').dispatchEvent(new w3.Event('submit', {bubbles: true, cancelable: true}));
+await new Promise((resolve) => setTimeout(resolve, 10));
+const saidaMulti = w3.document.querySelector('#multiativos-resultado').textContent;
+if (!pedidoMulti || pedidoMulti.url !== '/api/multiativos/diagnostico' || pedidoMulti.method !== 'POST' ||
+    JSON.parse(pedidoMulti.body).posicoes[0].ticker !== 'PETR4' || !saidaMulti.includes('1500.00')) {
+    falhar('diagnóstico multiativos não enviou POST manual ou não exibiu total');
+ } else ok('carteira manual enviada por POST e diagnóstico exibido');
+w3.fetch = async () => ({ok: true, json: async () => ({
+    status: 'incompleto', moeda_base: 'BRL', total: null, avisos: ['cambio_ausente'],
+    posicoes: [{ticker: '<img src=x>', mercado: 'B3', moeda: 'USD', valor: '10',
+                data: '2024-01-08', valor_base: null, participacao_pct: null}],
+})});
+w3.document.querySelector('#multiativos-form').dispatchEvent(new w3.Event('submit', {bubbles: true, cancelable: true}));
+await new Promise((resolve) => setTimeout(resolve, 10));
+const resultadoIncompleto = w3.document.querySelector('#multiativos-resultado');
+if (!resultadoIncompleto.textContent.includes('Total indisponível') ||
+    !resultadoIncompleto.textContent.includes('Falta câmbio') || resultadoIncompleto.querySelector('img')) {
+    falhar('diagnóstico incompleto não avisou falta de câmbio ou interpretou HTML');
+} else ok('falta de câmbio é exibida sem interpretar HTML');
+w3.close();
+
 console.log(falhas === 0 ? '\nOK: os dois painéis íntegros' : `\n${falhas} falha(s)`);
 process.exit(falhas === 0 ? 0 : 1);

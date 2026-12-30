@@ -8,6 +8,7 @@ Endpoints:
     GET  /api/health        -> status da fonte de dados
     GET  /api/opcoes        -> ativos e perfis disponíveis
     GET  /api/relatorio     -> payload completo (com cache por parâmetros)
+    POST /api/multiativos/diagnostico -> consolidação de valores manuais
 """
 
 from __future__ import annotations
@@ -36,10 +37,10 @@ from trendbot.config import (PROFILES, PortfolioState, Settings, get_profile,
                             parse_carteira)
 from trendbot.data import build_market_data, describe_source
 from trendbot.forecast import forecast_universe, HORIZONS
+from trendbot.multiativos import PedidoDiagnostico, diagnosticar
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
 logger = logging.getLogger("trendbot.web")
-logging.getLogger("matplotlib").setLevel(logging.WARNING)
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 STATIC_DIR = os.path.join(BASE_DIR, "static")
@@ -258,6 +259,17 @@ def relatorio_post(req: RelatorioRequest) -> JSONResponse:
         for k in sorted(_CACHE, key=lambda k: _CACHE[k][0])[: len(_CACHE) - 24]:
             _CACHE.pop(k, None)
     return JSONResponse(payload)
+
+
+@app.post("/api/multiativos/diagnostico")
+def diagnostico_multiativos(req: PedidoDiagnostico) -> JSONResponse:
+    # Sem armazenamento nem cache de carteiras; o proxy também deve ser configurado.
+    return JSONResponse(diagnosticar(req), headers={"Cache-Control": "no-store"})
+
+
+@app.get("/multiativos", include_in_schema=False)
+def painel_multiativos() -> FileResponse:
+    return FileResponse(os.path.join(STATIC_DIR, "multiativos.html"))
 
 
 @app.get("/")

@@ -6,6 +6,26 @@ mercado real.
 
 ## Não lançado
 
+### Dependências e segurança
+
+- Atualizado o lockfile JavaScript para `parse5` 8.1.1, corrigindo o alerta
+  `GHSA-wp8c-jm64-5g84`; o painel continua com testes automatizados.
+- Substituídos Matplotlib e Pillow por `vl-convert-python` nos locks, preservando
+  gráficos PNG locais. Pillow 13.0.0 usado em versões anteriores foi afetado
+  por `CVE-2026-137940`; instalações e imagens antigas precisam ser atualizadas.
+  A auditoria continua bloqueante em PR, sem exceção para a vulnerabilidade.
+
+### Diagnóstico manual multiativos
+
+- Nova tela `/multiativos` e API `POST /api/multiativos/diagnostico` para
+  consolidar valores de posições informados manualmente em BRL e USD. Conversão
+  usa taxa e data manuais; cotação ausente, antiga ou valores antigos impedem
+  o total e os percentuais. Não há coleta de dados nem recomendação multiativos.
+- Valores financeiros usam aritmética decimal e são arredondados na exibição;
+  respostas não usam cache de aplicação e incluem `Cache-Control: no-store`.
+- Registrado plano de evolução para ações e ETFs do Brasil e dos EUA com
+  fontes gratuitas, ainda sem provedores validados ou risco multiativos.
+
 ### Fluxo de desenvolvimento e proposta de análise
 
 - Fluxo proporcional ao risco para entendimento, planejamento, testes,

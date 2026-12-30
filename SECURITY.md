@@ -51,3 +51,30 @@ precisam registrar justificativa e prazo de revisão.
    acesso sem credenciais, abuso e indisponibilidade antes de divulgar o URL.
 4. A API e o Uvicorn não implementam essas proteções por conta própria; um
    comando de exemplo local não configura produção.
+
+## Diagnóstico manual multiativos
+
+`POST /api/multiativos/diagnostico` recebe valores manuais de carteira e câmbio.
+A aplicação não grava nem inclui o diagnóstico no cache e retorna
+`Cache-Control: no-store`. Servidores, proxies e ferramentas externas podem
+registrar o corpo: desative essa coleta. Sem autenticação, TLS e controle de
+requisições externos, não exponha a API nem use dados privados pela internet.
+
+## Pillow e renderização de gráficos
+
+A auditoria identificou `CVE-2026-137940` (`GHSA-rr9w-vmjp-9cg9`) em
+Pillow 13.0.0, dependência transitiva do Matplotlib usado anteriormente. O
+advisory consultado abrangia versões até 13.0.0, sem versão corrigida informada.
+O gatilho envolve operações `ImageMath` em imagens específicas; não encontramos
+uso direto no projeto, o que não prova ausência de risco em dependências.
+
+Nesta versão, os locks substituem Matplotlib e Pillow por `vl-convert-python`
+para renderizar gráficos localmente, com dados embutidos e configuração que
+restringe URLs externas. Isso não corrige o Pillow nem atualiza instalações e imagens antigas:
+é preciso instalar a nova versão e reconstruir a imagem. Até a implantação,
+ambientes que usam os locks anteriores continuam sujeitos ao alerta.
+
+O novo pacote contém binários nativos; auditorias de pacotes Python podem não
+cobrir todos os componentes incorporados. A disponibilidade de wheels varia por
+plataforma. O check de auditoria em PR permanece bloqueante e nenhuma exceção
+foi configurada; mantenha dependências e componentes acompanhados.
