@@ -25,7 +25,7 @@ RUN pip install --no-cache-dir --require-hashes -r requirements.lock
 COPY trendbot ./trendbot
 COPY app ./app
 # O painel da API carrega o mesmo núcleo que o GitHub Pages.
-COPY docs/index.html docs/script.js docs/style.css docs/comum.js docs/portal.js docs/data.json docs/historico.json ./docs/
+COPY docs/index.html docs/script.js docs/style.css docs/comum.js docs/portal.js docs/multiativos.html docs/multiativos.css docs/multiativos-core.js docs/multiativos.js docs/data.json docs/historico.json ./docs/
 
 # A porta do comando abaixo é 8000; para alterá-la, substitua o comando.
 EXPOSE 8000

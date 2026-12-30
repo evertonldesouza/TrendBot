@@ -17,6 +17,9 @@ mercado real.
 
 ### Diagnóstico manual multiativos
 
+- Link visível no portal público para diagnóstico manual calculado no navegador,
+  sem envio ou persistência pela aplicação. Não adiciona cotações automáticas ou
+  ativos ao relatório diário. A API e a imagem também servem a página local.
 - Nova tela `/multiativos` e API `POST /api/multiativos/diagnostico` para
   consolidar valores de posições informados manualmente em BRL e USD. Conversão
   usa taxa e data manuais; cotação ausente, antiga ou valores antigos impedem

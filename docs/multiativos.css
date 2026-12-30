@@ -1,0 +1,27 @@
+:root { color-scheme: dark; --fundo: #0b0e14; --painel: #151d29; --borda: #354255; --texto: #e6edf3; --suave: #b5c2d4; --azul: #71b6ff; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fundo); color: var(--texto); font: 16px/1.55 system-ui, sans-serif; }
+a { color: var(--azul); }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #ffd977; outline-offset: 3px; }
+h1, h2, h3 { line-height: 1.2; }
+.topbar { border-bottom: 1px solid var(--borda); background: #101825; }
+.topbar-inner { max-width: 1100px; margin: auto; padding: 20px 16px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 14px; }
+.brand-mark { border: 1px solid var(--azul); color: var(--azul); padding: 8px; border-radius: 8px; font-weight: 700; }
+.brand h1 { margin: 0; font-size: 1.5rem; }
+.brand p { color: var(--suave); margin: 4px 0 0; }
+.multi-container { max-width: 1100px; margin: 24px auto; padding: 0 16px; }
+.multi-card { padding: 22px; margin-bottom: 20px; background: var(--painel); border: 1px solid var(--borda); border-radius: 14px; }
+.multi-card p { margin: 10px 0; }
+.multi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr)); gap: 12px; }
+.field { display: flex; flex-direction: column; gap: 5px; color: var(--suave); }
+input, select { width: 100%; min-height: 42px; background: #0d141f; color: var(--texto); border: 1px solid #75859b; border-radius: 6px; padding: 9px; font: inherit; }
+.multi-posicao { min-width: 0; border: 1px solid var(--borda); border-radius: 8px; padding: 14px; margin: 12px 0; }
+.multi-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.btn { display: inline-block; min-height: 42px; border-radius: 6px; padding: 9px 14px; font: inherit; cursor: pointer; }
+.btn-ghost { border: 1px solid #75859b; color: var(--texto); background: transparent; }
+.btn-primary { border: 1px solid var(--azul); background: #2261a1; color: #fff; font-weight: 700; }
+.multi-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+.multi-table th, .multi-table td { text-align: left; padding: 8px; border-bottom: 1px solid var(--borda); white-space: nowrap; }
+.multi-overflow { overflow-x: auto; }
+#multiativos-erro { color: #ff9d9a; font-weight: 600; }

@@ -502,12 +502,18 @@ uvicorn app.main:app --host 127.0.0.1 --port 8000
 
 ### Diagnóstico manual de carteira multiativos
 
-A API oferece um primeiro diagnóstico de posições em ações, ETFs, cripto, caixa
-e outros ativos brasileiros ou americanos. Abra `http://127.0.0.1:8000/multiativos`
-ou use o link no portal quando a API estiver disponível. Informe **o valor
-monetário total de cada posição**, sua moeda, mercado e data; não é quantidade
-nem preço por unidade. A ferramenta **não consulta nem valida cotações, tickers
-ou câmbio**, não calcula risco ou previsão multiativos e não executa ordens.
+O portal oferece um diagnóstico manual de posições em ações, ETFs, cripto, caixa
+e outros ativos brasileiros ou americanos. No [site público](https://evertonldesouza.github.io/TrendBot/),
+abra **Diagnóstico multiativos**; o link também está disponível no portal servido
+pela API. O cálculo dessa página ocorre no navegador, sem envio ou armazenamento
+da carteira pela aplicação; extensões e pessoas com acesso ao dispositivo podem
+expor dados. A verificação de datas futuras usa o relógio do dispositivo.
+
+Para a interface que usa a API, abra `http://127.0.0.1:8000/multiativos`.
+Informe **o valor monetário total de cada posição**, sua moeda, mercado e data;
+não é quantidade nem preço por unidade. A ferramenta **não consulta nem valida
+cotações, tickers ou câmbio**, não calcula risco ou previsão multiativos e não
+executa ordens. O relatório diário continua limitado aos criptoativos configurados.
 
 Selecione BRL ou USD como moeda-base. Para misturar moedas, informe manualmente
 a taxa em **BRL por 1 USD** e sua data; conversões usam a taxa declarada, sem
@@ -545,9 +551,10 @@ licença, disponibilidade e atraso; não é uma funcionalidade existente.
 
 ### Portal e simulação
 
-O mesmo portal abre no GitHub Pages e na API. No Pages ele mostra somente o
-snapshot publicado; quando a API do TrendBot responde na mesma origem, aparece
-um botão para abrir a simulação dentro da página. O interativo também fica em
+O mesmo portal abre no GitHub Pages e na API. No Pages ele mostra o
+snapshot publicado e oferece o diagnóstico manual local; quando a API do
+TrendBot responde na mesma origem, aparece um botão para abrir a simulação
+dentro da página. O interativo também fica em
 `/interativo`. A interface usa o corpo de uma requisição POST para enviar a
 carteira, em vez de colocá-la na URL.
 
