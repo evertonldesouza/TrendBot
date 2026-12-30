@@ -10,9 +10,10 @@ mercado real.
 
 - Atualizado o lockfile JavaScript para `parse5` 8.1.1, corrigindo o alerta
   `GHSA-wp8c-jm64-5g84`; o painel continua com testes automatizados.
-- Auditoria identificou `CVE-2026-137940` em Pillow 13.0.0, sem versão
-  corrigida publicada no advisory consultado. O check continua bloqueante;
-  a pendência e seu acompanhamento estão registrados em `SECURITY.md`.
+- Substituídos Matplotlib e Pillow por `vl-convert-python` nos locks, preservando
+  gráficos PNG locais. Pillow 13.0.0 usado em versões anteriores foi afetado
+  por `CVE-2026-137940`; instalações e imagens antigas precisam ser atualizadas.
+  A auditoria continua bloqueante em PR, sem exceção para a vulnerabilidade.
 
 ### Diagnóstico manual multiativos
 

@@ -6,7 +6,7 @@ Nomes de código, docstrings e logs: português também (o projeto é todo em pt
 
 ## Stack
 
-- Python 3.12 (`numpy`, `pandas`, `requests`, `python-dotenv`, `matplotlib`,
+- Python 3.12 (`numpy`, `pandas`, `requests`, `python-dotenv`, `vl-convert-python`,
   `fastapi`, `uvicorn`, `pydantic`). `scipy` e `scikit-learn` **não** são usados
   — ficaram listados por inércia e saíram.
 - Frontend: HTML/CSS/JS puro, gráficos em SVG escritos à mão (sem CDN, sem build)

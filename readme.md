@@ -571,8 +571,10 @@ Algumas decisões do `Dockerfile`:
 
 - **Sem segredo nenhum na imagem.** O único opcional é `COINGECKO_API_KEY`, que
   entra por variável de ambiente em tempo de execução — nunca no build.
-- **`MPLBACKEND=Agg`.** Os gráficos rodam sem tela; numa imagem enxuta, sem
-  isso o matplotlib procura um display que não existe.
+- **Gráficos locais.** O renderizador `vl-convert-python` gera PNGs sem
+  navegador ou display; as especificações usam dados embutidos e o renderizador
+  é configurado para restringir URLs externas. Os binários não estão disponíveis
+  para todas as plataformas.
 - **Porta:** a imagem inicia o Uvicorn na porta 8000. Para usar outra,
   substitua o comando do contêiner e mapeie a porta correspondente; apenas
   definir `PORT` não altera o comando padrão da imagem.
@@ -619,9 +621,10 @@ DATA_DIR=data
 
 ## Segurança
 
-**Pendência conhecida:** a auditoria identifica `CVE-2026-137940` em Pillow,
-sem versão corrigida publicada no advisory consultado. A auditoria de PR
-continua bloqueante; detalhes e acompanhamento estão em [SECURITY.md](SECURITY.md).
+**Segurança de dependências:** os locks desta versão não incluem Pillow nem
+Matplotlib; versões anteriores usam Pillow afetado por `CVE-2026-137940`.
+A auditoria de PR continua bloqueante e atualizações exigem reconstruir a
+imagem; detalhes e limitações estão em [SECURITY.md](SECURITY.md).
 
 A API é uma ferramenta de análise, **não um serviço pronto para exposição
 pública**: não há autenticação, autorização nem limitação de requisições na

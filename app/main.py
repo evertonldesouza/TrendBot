@@ -41,7 +41,6 @@ from trendbot.multiativos import PedidoDiagnostico, diagnosticar
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
 logger = logging.getLogger("trendbot.web")
-logging.getLogger("matplotlib").setLevel(logging.WARNING)
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 STATIC_DIR = os.path.join(BASE_DIR, "static")

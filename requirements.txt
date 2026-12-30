@@ -9,8 +9,8 @@ pandas>=2.2,<3
 requests>=2.31,<3        # import local em trendbot/data.py: o núcleo roda offline
 python-dotenv>=1.0,<2    # lê o .env local (opcional: o import é protegido)
 
-# --- visualização -------------------------------------------------------
-matplotlib>=3.8,<4
+# --- visualização local, sem navegador ou dependência Pillow ------------
+vl-convert-python>=1.9,<2
 
 # --- API e painel web ---------------------------------------------------
 fastapi>=0.110,<1

@@ -60,17 +60,21 @@ A aplicação não grava nem inclui o diagnóstico no cache e retorna
 registrar o corpo: desative essa coleta. Sem autenticação, TLS e controle de
 requisições externos, não exponha a API nem use dados privados pela internet.
 
-## Vulnerabilidade pendente em Pillow
+## Pillow e renderização de gráficos
 
 A auditoria identificou `CVE-2026-137940` (`GHSA-rr9w-vmjp-9cg9`) em
-Pillow 13.0.0, dependência transitiva do Matplotlib. O advisory consultado
-abrange versões até 13.0.0 e não informa versão corrigida publicada. O gatilho
-relatado envolve operações `ImageMath` de divisão ou módulo em imagens
-específicas; uma busca no código do TrendBot não encontrou uso direto de
-`ImageMath`, mas isso **não demonstra ausência de risco** em dependências.
+Pillow 13.0.0, dependência transitiva do Matplotlib usado anteriormente. O
+advisory consultado abrangia versões até 13.0.0, sem versão corrigida informada.
+O gatilho envolve operações `ImageMath` em imagens específicas; não encontramos
+uso direto no projeto, o que não prova ausência de risco em dependências.
 
-O check de auditoria em PR permanece bloqueante e **não foi configurada
-exceção**. Evite introduzir processamento de imagens não confiáveis enquanto a
-pendência existir. Acompanhe o advisory e, quando houver uma versão corrigida
-publicada, atualize ambos os locks, rode as auditorias e testes e remova esta
-pendência somente após a verificação. Não anuncie o pacote atual como corrigido.
+Nesta versão, os locks substituem Matplotlib e Pillow por `vl-convert-python`
+para renderizar gráficos localmente, com dados embutidos e configuração que
+restringe URLs externas. Isso não corrige o Pillow nem atualiza instalações e imagens antigas:
+é preciso instalar a nova versão e reconstruir a imagem. Até a implantação,
+ambientes que usam os locks anteriores continuam sujeitos ao alerta.
+
+O novo pacote contém binários nativos; auditorias de pacotes Python podem não
+cobrir todos os componentes incorporados. A disponibilidade de wheels varia por
+plataforma. O check de auditoria em PR permanece bloqueante e nenhuma exceção
+foi configurada; mantenha dependências e componentes acompanhados.

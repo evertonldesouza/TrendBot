@@ -144,7 +144,6 @@ def main(argv: Sequence[str] | None = None) -> int:
         format="%(asctime)s - %(levelname)s - %(message)s",
     )
     logging.getLogger("cmdstanpy").setLevel(logging.WARNING)
-    logging.getLogger("matplotlib").setLevel(logging.WARNING)
 
     started = time.time()
     settings = Settings.from_env(
