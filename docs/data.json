@@ -1,5 +1,5 @@
 {
-    "ultima_atualizacao": "30/12/2026 13:29",
+    "ultima_atualizacao": "30/12/2026 13:51",
     "fonte": {
         "detalhes": [],
         "id": "coingecko",
@@ -9,8 +9,8 @@
     },
     "modelo": {
         "n_assets": 4,
-        "avg_skill": 0.046911023374938784,
-        "avg_hit_rate": 0.4551282051282052,
+        "avg_skill": 0.04676985498328018,
+        "avg_hit_rate": 0.45929487179487183,
         "avg_coverage": 0.9,
         "observations": 28,
         "verdict": "Modelo neutro: não supera o benchmark ingênuo de forma consistente.",
@@ -29,7 +29,7 @@
     "ativos": [
         {
             "moeda": "ADA",
-            "preco": "0.12",
+            "preco": "0.13",
             "previsao": "0.12",
             "confianca_min": "0.11",
             "confianca_max": "0.13",
@@ -37,17 +37,17 @@
             "status": "NEUTRO",
             "emoji": "⚖️",
             "grafico": "ADA",
-            "conviccao": -0.106,
+            "conviccao": -0.105,
             "regime": "risco-desligado",
             "peso_modelo": 0.0
         },
         {
             "moeda": "BTC",
-            "preco": "48,538.86",
-            "previsao": "48,199.80",
-            "confianca_min": "45,777.54",
-            "confianca_max": "49,071.38",
-            "variacao": "-0.70",
+            "preco": "48,679.17",
+            "previsao": "48,369.41",
+            "confianca_min": "45,908.85",
+            "confianca_max": "49,212.26",
+            "variacao": "-0.64",
             "status": "NEUTRO",
             "emoji": "⚖️",
             "grafico": "BTC",
@@ -57,24 +57,24 @@
         },
         {
             "moeda": "ETH",
-            "preco": "1,573.02",
-            "previsao": "1,562.03",
-            "confianca_min": "1,442.78",
-            "confianca_max": "1,586.11",
+            "preco": "1,576.98",
+            "previsao": "1,565.98",
+            "confianca_min": "1,446.43",
+            "confianca_max": "1,590.11",
             "variacao": "-0.70",
             "status": "NEUTRO",
             "emoji": "⚖️",
             "grafico": "ETH",
-            "conviccao": -0.075,
+            "conviccao": -0.074,
             "regime": "risco-desligado",
             "peso_modelo": 0.02
         },
         {
             "moeda": "SOL",
-            "preco": "60.21",
-            "previsao": "59.76",
-            "confianca_min": "56.17",
-            "confianca_max": "62.00",
+            "preco": "60.32",
+            "previsao": "59.87",
+            "confianca_min": "56.27",
+            "confianca_max": "62.11",
             "variacao": "-0.74",
             "status": "NEUTRO",
             "emoji": "⚖️",
@@ -818,18 +818,18 @@
                 0.13,
                 0.12,
                 0.12,
-                0.12
+                0.13
             ],
             "projecao": {
                 "horizonte": 30,
-                "mediana": -0.08162,
+                "mediana": -0.08148,
                 "quantis": {
-                    "p5": -0.35326,
-                    "p10": -0.3008,
-                    "p25": -0.20387,
-                    "p75": 0.05838,
-                    "p90": 0.20203,
-                    "p95": 0.29655
+                    "p5": -0.35324,
+                    "p10": -0.30075,
+                    "p25": -0.20379,
+                    "p75": 0.05858,
+                    "p90": 0.20231,
+                    "p95": 0.29689
                 }
             }
         },
@@ -1566,18 +1566,18 @@
                 49303.16,
                 49237.52,
                 48988.81,
-                48538.86
+                48679.17
             ],
             "projecao": {
                 "horizonte": 30,
-                "mediana": -0.04818,
+                "mediana": -0.04795,
                 "quantis": {
-                    "p5": -0.29622,
-                    "p10": -0.2474,
-                    "p25": -0.15842,
-                    "p75": 0.07574,
-                    "p90": 0.20065,
-                    "p95": 0.28176
+                    "p5": -0.29604,
+                    "p10": -0.24721,
+                    "p25": -0.15822,
+                    "p75": 0.07599,
+                    "p90": 0.20092,
+                    "p95": 0.28204
                 }
             }
         },
@@ -2314,18 +2314,18 @@
                 1578.02,
                 1577.57,
                 1573.46,
-                1573.02
+                1576.98
             ],
             "projecao": {
                 "horizonte": 30,
-                "mediana": -0.05098,
+                "mediana": -0.05078,
                 "quantis": {
-                    "p5": -0.30273,
-                    "p10": -0.2533,
-                    "p25": -0.16306,
-                    "p75": 0.0753,
-                    "p90": 0.20289,
-                    "p95": 0.28587
+                    "p5": -0.30263,
+                    "p10": -0.25318,
+                    "p25": -0.1629,
+                    "p75": 0.07555,
+                    "p90": 0.20319,
+                    "p95": 0.28621
                 }
             }
         },
@@ -3062,18 +3062,18 @@
                 59.92,
                 59.75,
                 60.04,
-                60.21
+                60.32
             ],
             "projecao": {
                 "horizonte": 30,
-                "mediana": -0.05832,
+                "mediana": -0.05818,
                 "quantis": {
-                    "p5": -0.31952,
-                    "p10": -0.26857,
-                    "p25": -0.1751,
-                    "p75": 0.0741,
-                    "p90": 0.2087,
-                    "p95": 0.29665
+                    "p5": -0.31947,
+                    "p10": -0.2685,
+                    "p25": -0.175,
+                    "p75": 0.07428,
+                    "p90": 0.20894,
+                    "p95": 0.29692
                 }
             }
         }
