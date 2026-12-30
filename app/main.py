@@ -284,6 +284,7 @@ def interativo() -> FileResponse:
 
 # Somente os recursos públicos necessários ao portal, sem expor docs/ inteiro.
 _RECURSOS_PUBLICOS = {"script.js", "style.css", "comum.js", "portal.js",
+                      "multiativos.html", "multiativos.css", "multiativos-core.js", "multiativos.js",
                       "data.json", "historico.json", "recomendacao.json"}
 
 

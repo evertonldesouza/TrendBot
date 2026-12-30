@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Diagnóstico multiativos · TrendBot</title>
+  <link rel="stylesheet" href="multiativos.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner"><div class="brand"><div class="brand-mark">TB</div><div>
+  <h1>Diagnóstico multiativos</h1><p>Valores informados por você, sem cotação automática</p>
+</div></div><a class="btn btn-ghost" href="./">Voltar ao portal</a></div></header>
+<main class="multi-container">
+  <section class="panel multi-card">
+    <h2>Carteira em BRL e USD</h2>
+    <p>Informe o <strong>valor total de cada posição</strong> na moeda indicada, não o preço por unidade.
+       Esta ferramenta não consulta preços ou câmbio, não calcula riscos e não executa ordens.</p>
+    <p>Valores e câmbio são manuais. A taxa representa quantos reais equivalem a um dólar, sem considerar spread ou impostos.
+       Dados com mais de sete dias corridos em relação à data de referência impedem o total consolidado.
+       O total é calculado antes do arredondamento; a soma das linhas exibidas pode diferir por centavos.</p>
+    <form id="multiativos-form" autocomplete="off">
+      <div class="multi-grid">
+        <label class="field"><span>Moeda do total</span><select id="moeda-base"><option>BRL</option><option>USD</option></select></label>
+        <label class="field"><span>Data de referência</span><input id="data-referencia" type="date" required></label>
+        <label class="field"><span>Câmbio manual: BRL por 1 USD</span><input id="cambio" type="number" min="0.00000001" max="9999" step="any" placeholder="Necessário para converter moedas"></label>
+        <label class="field"><span>Data do câmbio</span><input id="cambio-data" type="date"></label>
+      </div>
+      <h3>Posições</h3>
+      <div id="posicoes"></div>
+      <div class="multi-actions">
+        <button type="button" id="adicionar-posicao" class="btn btn-ghost">Adicionar posição</button>
+        <button type="submit" class="btn btn-primary">Calcular diagnóstico</button>
+      </div>
+    </form>
+    <p id="multiativos-erro" role="alert" hidden></p>
+  </section>
+  <section id="multiativos-resultado" class="panel multi-card" aria-live="polite" hidden></section>
+  <p>Privacidade: este diagnóstico calcula os dados neste navegador e não os envia nem salva. Extensões do navegador, capturas de tela ou outras pessoas com acesso ao dispositivo podem expor informações. O relógio do dispositivo é usado para verificar datas futuras.</p>
+</main>
+<template id="modelo-posicao">
+  <fieldset class="multi-posicao"><legend>Posição</legend><div class="multi-grid">
+    <label class="field"><span>Ticker</span><input name="ticker" maxlength="24" pattern="[A-Za-z0-9][A-Za-z0-9._-]*" required></label>
+    <label class="field"><span>Mercado</span><select name="mercado"><option>B3</option><option>NYSE</option><option>NASDAQ</option><option>CRIPTO</option><option>CAIXA</option><option>OUTRO</option></select></label>
+    <label class="field"><span>Tipo</span><select name="tipo"><option value="acao">Ação</option><option value="etf">ETF</option><option value="cripto">Cripto</option><option value="caixa">Caixa</option><option value="outro">Outro</option></select></label>
+    <label class="field"><span>Moeda do valor</span><select name="moeda"><option>BRL</option><option>USD</option></select></label>
+    <label class="field"><span>Valor total informado</span><input name="valor" type="number" min="0" step="any" required></label>
+    <label class="field"><span>Data do valor</span><input name="data" type="date" required></label>
+  </div><button type="button" class="btn btn-ghost remover-posicao">Remover posição</button></fieldset>
+</template>
+<script src="multiativos-core.js"></script>
+<script src="multiativos.js"></script>
+</body>
+</html>

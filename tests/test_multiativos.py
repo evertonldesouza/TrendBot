@@ -120,6 +120,9 @@ def test_rota_e_pagina_publica_da_api_sem_publicar_carteira():
     assert r.status_code == 200
     assert 'id="multiativos-form"' in r.text
     assert c.get('/static/multiativos.js').status_code == 200
+    # O mesmo link público do Pages também deve funcionar servido pela API.
+    for arquivo in ('multiativos.html', 'multiativos.css', 'multiativos-core.js', 'multiativos.js'):
+        assert c.get('/' + arquivo).status_code == 200
 
 
 def test_sem_cambio_se_todos_os_valores_sao_na_mesma_moeda(dados):
