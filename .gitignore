@@ -38,3 +38,10 @@ node_modules/
 # cobertura de testes
 .coverage
 htmlcov/
+
+# Instrucoes e pastas locais de assistentes (fora do controle de versao)
+AGENTS.md
+CLAUDE.md
+.claude/
+.cursor/
+.aider*

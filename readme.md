@@ -881,7 +881,7 @@ A expansão para ações e ETFs do Brasil e dos EUA está descrita no
 primeiro diagnóstico manual está disponível; fontes gratuitas, risco e
 previsão para os novos mercados ainda não estão implementados.
 
-Para cada melhoria, correção ou mudança de comportamento:
+Consulte [CONTRIBUTING.md](CONTRIBUTING.md). Para cada melhoria, correção ou mudança de comportamento:
 
 1. Atualize este README quando instalação, configuração, API, arquitetura ou
    operação mudarem; registre a mudança em [CHANGELOG.md](CHANGELOG.md), seção

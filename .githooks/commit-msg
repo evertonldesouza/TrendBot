@@ -1,0 +1,27 @@
+#!/bin/sh
+#
+# Guarda de identidade — bloqueia commit que assina uma ferramenta.
+# Gerado por `python scripts/guard_identity.py install [--global]`.
+#
+# Só REPROVA, nunca altera a mensagem. A regra vive em guard_identity.py
+# (comando check-msg), para não existir uma segunda implementação dela aqui.
+#
+# Falha de infraestrutura (python ausente, guarda não instalada) avisa e deixa
+# passar: um repositório sem a guarda não pode impedir o trabalho.
+
+ROOT=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
+GUARD="$ROOT/scripts/guard_identity.py"
+[ -f "$GUARD" ] || GUARD="$HOME/.local/share/guard-identity/guard_identity.py"
+
+if [ ! -f "$GUARD" ]; then
+  echo "aviso: guarda de identidade não encontrada — commit liberado" >&2
+  exit 0
+fi
+
+PYTHON=$(command -v python3 || command -v python || true)
+if [ -z "$PYTHON" ]; then
+  echo "aviso: python não encontrado — guarda de identidade ignorada" >&2
+  exit 0
+fi
+
+exec "$PYTHON" "$GUARD" check-msg "$1"

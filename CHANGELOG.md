@@ -6,6 +6,10 @@ mercado real.
 
 ## Não lançado
 
+### Governança e engenharia
+
+- Consolidação das diretrizes técnicas em `CONTRIBUTING.md`, guarda de identidade no CI e padronização de autoria humana.
+
 ### Dependências e segurança
 
 - Atualizado o lockfile JavaScript para `parse5` 8.1.1, corrigindo o alerta

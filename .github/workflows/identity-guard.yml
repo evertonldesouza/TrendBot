@@ -1,0 +1,14 @@
+name: Guard · identidade
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  identidade:
+    uses: evertonldesouza/AgroData_Engine/.github/workflows/identity-guard.yml@main

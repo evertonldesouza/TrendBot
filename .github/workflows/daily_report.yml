@@ -198,8 +198,8 @@ jobs:
 
       - name: Commit e push dos dados gerados
         run: |
-          git config --global user.name "TrendBot Action"
-          git config --global user.email "trendbot@actions.github.com"
+          git config --global user.name "Everton L. de Souza"
+          git config --global user.email "evertonldesouza@proton.me"
 
           git add docs/data.json
           git add docs/historico.json
@@ -224,7 +224,7 @@ jobs:
           [ -e docs/recomendacao.json ] || git rm --ignore-unmatch --cached docs/recomendacao.json
 
           if ! git diff --cached --quiet; then
-            git commit -m "update: relatório diário [skip ci]"
+            git commit -m "chore(data): atualiza relatorio quantitativo diario [skip ci]"
             git push origin HEAD:${GITHUB_REF_NAME}
           else
             echo "Sem mudanças nos dados. Nada a subir."
