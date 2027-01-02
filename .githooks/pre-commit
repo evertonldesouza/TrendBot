@@ -1,0 +1,31 @@
+#!/bin/sh
+#
+# Pre-commit hook — validações rápidas antes do commit.
+# Gerado por protocolo de engenharia.
+# Falha de infraestrutura avisa e deixa passar.
+
+ROOT=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
+
+# 1. Verifica se há arquivos grandes (>1MB) sendo commitados
+large_files=$(git diff --cached --name-only | xargs -I{} sh -c 'test -f "{}" && [ $(stat -c%s "{}") -gt 1048576 ] && echo "{}"' 2>/dev/null)
+if [ -n "$large_files" ]; then
+  echo "aviso: arquivos grandes detectados (>1MB):" >&2
+  echo "$large_files" >&2
+  echo "considere Git LFS ou remover do commit" >&2
+fi
+
+# 2. Verifica se há secrets óbvios (padrões comuns)
+secret_patterns="AWS_SECRET_ACCESS_KEY|AZURE_CLIENT_SECRET|GITHUB_TOKEN|DATABASE_URL|CONNECTION_STRING|PRIVATE_KEY|SECRET_KEY|API_KEY|PASSWORD"
+staged_files=$(git diff --cached --name-only)
+if [ -n "$staged_files" ]; then
+  echo "$staged_files" | xargs grep -l -E "$secret_patterns" 2>/dev/null | head -5 | while read file; do
+    echo "aviso: possível secret em $file — verifique antes de commitar" >&2
+  done
+fi
+
+# 3. Roda guarda de identidade na mensagem de commit (se existir)
+if [ -f "$ROOT/.githooks/commit-msg" ]; then
+  "$ROOT/.githooks/commit-msg" "$1" || exit $?
+fi
+
+exit 0

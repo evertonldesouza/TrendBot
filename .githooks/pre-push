@@ -1,0 +1,32 @@
+#!/bin/sh
+#
+# Pre-push hook — validações antes de push.
+# Gerado por protocolo de engenharia.
+# Falha de infraestrutura avisa e deixa passar.
+
+ROOT=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
+
+# 1. Verifica identidade dos commits que vão ser pushados
+if [ -f "$ROOT/scripts/guard_identity.py" ]; then
+  PYTHON=$(command -v python3 || command -v python || true)
+  if [ -n "$PYTHON" ]; then
+    # Pega os commits que estão sendo pushados (não estão no remote)
+    remote_ref=$(git rev-parse --symbolic-full-name @{u} 2>/dev/null || echo "origin/main")
+    if git rev-parse --verify --quiet "$remote_ref" >/dev/null; then
+      echo "Verificando identidade dos commits novos..."
+      "$PYTHON" "$ROOT/scripts/guard_identity.py" check --range "$remote_ref..HEAD" || {
+        echo "ERRO: Commits com identidade de ferramenta detectados. Push bloqueado." >&2
+        echo "Corrija com: git rebase -i $remote_ref (remova trailers Co-authored-by de bots)" >&2
+        exit 1
+      }
+    fi
+  fi
+fi
+
+# 2. Verifica se branch é main/master (proteção extra)
+current_branch=$(git rev-parse --abbrev-ref HEAD)
+if [ "$current_branch" = "main" ] || [ "$current_branch" = "master" ]; then
+  echo "aviso: push direto em main/master — certifique-se de que CI passou" >&2
+fi
+
+exit 0
